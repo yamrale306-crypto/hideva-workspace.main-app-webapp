@@ -13,11 +13,12 @@ var vercelId = process.env.VERCEL_ANALYTICS_ID || null;
 var ga4Id = process.env.GA4_MEASUREMENT_ID || null;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.error(
-    "Missing required environment variables: SUPABASE_URL and SUPABASE_ANON_KEY"
+  console.warn(
+    "WARNING: Missing SUPABASE_URL or SUPABASE_ANON_KEY environment variables."
   );
-  console.error("Set them in Vercel project settings or in a local .env file.");
-  process.exit(1);
+  console.warn("Using placeholder values. Set them in Vercel project settings for full functionality.");
+  supabaseUrl = "https://placeholder.supabase.co";
+  supabaseAnonKey = "placeholder-key";
 }
 
 function jsString(value) {
