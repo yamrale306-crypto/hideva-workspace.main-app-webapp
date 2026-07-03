@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Workspace settings and preferences for hiDeva. Customize security options and notification preferences.">
+  <title>Settings | hiDeva</title>
+
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a class="brand-mark" href="dashboard.html" aria-label="hiDeva dashboard">
+          <span class="brand-icon"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i></span>
+          <span class="brand-copy">
+            <span class="brand-title">hiDeva</span>
+            <span class="brand-subtitle">Admin Workspace</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard.html">
+          <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <span class="nav-text">Users</span>
+        </a>
+        <a class="nav-link" href="add-user.html">
+          <span class="nav-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+          <span class="nav-text">Add User</span>
+        </a>
+        <a class="nav-link" href="profile.html">
+          <span class="nav-icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+          <span class="nav-text">Profile</span>
+        </a>
+        <a class="nav-link" href="create-agent.html">
+          <span class="nav-icon"><i class="bi bi-robot" aria-hidden="true"></i></span>
+          <span class="nav-text">Agents</span>
+        </a>
+        <a class="nav-link" href="waitlist.html">
+          <span class="nav-icon"><i class="bi bi-envelope-paper" aria-hidden="true"></i></span>
+          <span class="nav-text">Waitlist</span>
+        </a>
+        <a class="nav-link active" href="settings.html" aria-current="page">
+          <span class="nav-icon"><i class="bi bi-gear" aria-hidden="true"></i></span>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <img class="avatar-img avatar-md sidebar-user-avatar" src="../assets/images/avatar/avatar.jpg" alt="Admin Hasan">
+        <strong>Admin Hasan</strong>
+        <small>Active Workspace</small>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span class="sidebar-footer-text">System running smoothly</span>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white">
+        <div class="container-fluid px-3 px-lg-4">
+          <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+            <input class="form-control search-input" type="search" placeholder="Search users, orders, reports" aria-label="Search">
+          </form>
+
+          <div class="navbar-actions ms-auto">
+            <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
+              <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+            </button>
+            <div class="dropdown">
+              <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+                <span class="notification-dot"></span>
+                <i class="bi bi-bell" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end notification-menu">
+                <div class="dropdown-header fw-bold text-body">Notifications</div>
+                <a class="dropdown-item" href="users.html">
+                  <span class="notification-title">New user registered</span>
+                  <span class="notification-time">4 minutes ago</span>
+                </a>
+                <a class="dropdown-item" href="waitlist.html">
+                  <span class="notification-title">New waitlist signup</span>
+                  <span class="notification-time">32 minutes ago</span>
+                </a>
+                <a class="dropdown-item" href="settings.html">
+                  <span class="notification-title">Security review completed</span>
+                  <span class="notification-time">1 hour ago</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="dropdown">
+              <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar.jpg" alt="Admin Hasan">
+                <span class="profile-name d-none d-sm-inline">Admin Hasan</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                <li><a class="dropdown-item" href="settings.html">Account settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" data-action="signout">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-gear" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1">Workspace</p>
+                <h1 class="h3 mb-1">Settings</h1>
+                <p class="text-muted mb-0">Customize workspace defaults, security options, and notification preferences.</p>
+              </div>
+            </div>
+            
+          </div>
+
+          <section class="row g-3">
+            <div class="col-12 col-xl-6">
+              <form class="panel needs-validation" novalidate>
+                <div class="panel-header"><div><h2 class="h5 mb-1 section-title"><i class="bi bi-sliders" aria-hidden="true"></i><span>General Settings</span></h2><p class="text-muted mb-0">Configure workspace identity and defaults.</p></div></div>
+                <div class="mb-3"><label class="form-label" for="workspaceName">Workspace name</label><input class="form-control" id="workspaceName" type="text" value="hiDeva Workspace" required><div class="invalid-feedback">Workspace name is required.</div></div>
+                <div class="mb-3"><label class="form-label" for="defaultLanguage">Default language</label><select class="form-select" id="defaultLanguage"><option selected>English</option><option>Bangla</option><option>Spanish</option></select></div>
+                <button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle" aria-hidden="true"></i> Save Settings</button>
+              </form>
+            </div>
+            <div class="col-12 col-xl-6">
+              <div class="panel h-100">
+                <div class="panel-header"><div><h2 class="h5 mb-1 section-title"><i class="bi bi-toggles2" aria-hidden="true"></i><span>Preferences</span></h2><p class="text-muted mb-0">Control notifications and security options.</p></div></div>
+                <div class="settings-list">
+                  <label class="settings-row"><span><strong>Email alerts</strong><small>Receive important account updates.</small></span><input class="form-check-input" type="checkbox" checked></label>
+                  <label class="settings-row"><span><strong>Weekly reports</strong><small>Send summary reports every Monday.</small></span><input class="form-check-input" type="checkbox" checked></label>
+                  <label class="settings-row"><span><strong>Two-factor authentication</strong><small>Require extra verification for admins.</small></span><input class="form-check-input" type="checkbox"></label>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="admin-footer">
+        <div class="container-fluid px-3 px-lg-4">
+          <span>Copyright 2026 hiDeva. <br> Developed by <a target="_blank" class="fw-bold text-success" href="https://github.com/HasanMahmudDev">Md. Hasan Mahmud</a> • Distributed by <a target="_blank" class="fw-bold text-success" href="https://themewagon.com">ThemeWagon</a> </span>
+          <span>Professional dashboard template.</span>
+          <span>Workspace settings page.</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var db = window.hiDeva && window.hiDeva.db;
+    if (!db) return;
+    db.settings.get().then(function (result) {
+      if (result.error || !result.data) return;
+      var s = result.data;
+      document.getElementById("workspaceName").value = s.workspace_name || "";
+      if (s.default_language) document.getElementById("defaultLanguage").value = s.default_language;
+      var toggles = document.querySelectorAll(".settings-list input[type=\"checkbox\"]");
+      if (toggles[0]) toggles[0].checked = s.email_alerts !== false;
+      if (toggles[1]) toggles[1].checked = s.weekly_reports !== false;
+      if (toggles[2]) toggles[2].checked = s.two_factor_auth === true;
+    });
+    var form = document.querySelector(".needs-validation");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) return;
+      var toggles = document.querySelectorAll(".settings-list input[type=\"checkbox\"]");
+      var data = {
+        workspace_name: document.getElementById("workspaceName").value,
+        default_language: document.getElementById("defaultLanguage").value,
+        email_alerts: toggles[0] ? toggles[0].checked : true,
+        weekly_reports: toggles[1] ? toggles[1].checked : true,
+        two_factor_auth: toggles[2] ? toggles[2].checked : false,
+        updated_at: new Date().toISOString(),
+      };
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Saving...';
+      db.settings.upsert(data).then(function (result) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-check2-circle" aria-hidden="true"></i> Save Settings';
+        if (result.error) alert(result.error.message);
+        else alert("Settings saved successfully.");
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

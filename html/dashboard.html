@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin dashboard for hiDeva. Monitor metrics, manage users, and track performance.">
+  <title>Dashboard | hiDeva</title>
+
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a class="brand-mark" href="dashboard.html" aria-label="hiDeva dashboard">
+          <span class="brand-icon"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i></span>
+          <span class="brand-copy">
+            <span class="brand-title">hiDeva</span>
+            <span class="brand-subtitle">Admin Workspace</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="dashboard.html" aria-current="page">
+          <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <span class="nav-text">Users</span>
+        </a>
+        <a class="nav-link" href="add-user.html">
+          <span class="nav-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+          <span class="nav-text">Add User</span>
+        </a>
+        <a class="nav-link" href="profile.html">
+          <span class="nav-icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+          <span class="nav-text">Profile</span>
+        </a>
+        <a class="nav-link" href="settings.html">
+          <span class="nav-icon"><i class="bi bi-gear" aria-hidden="true"></i></span>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <img class="avatar-img avatar-md sidebar-user-avatar" src="../assets/images/avatar/avatar.jpg" alt="Admin Hasan">
+        <strong>Admin Hasan</strong>
+        <small>Active Workspace</small>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span class="sidebar-footer-text">System running smoothly</span>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white">
+        <div class="container-fluid px-3 px-lg-4">
+          <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+            <input class="form-control search-input" type="search" placeholder="Search dashboard, users, reports" aria-label="Search">
+          </form>
+
+          <div class="navbar-actions ms-auto">
+            <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
+              <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+            </button>
+            <div class="dropdown">
+              <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+                <span class="notification-dot"></span>
+                <i class="bi bi-bell" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end notification-menu">
+                <div class="dropdown-header fw-bold text-body">Notifications</div>
+                <a class="dropdown-item" href="users.html">
+                  <span class="notification-title">New user registered</span>
+                  <span class="notification-time">4 minutes ago</span>
+                </a>
+                <a class="dropdown-item" href="waitlist.html">
+                  <span class="notification-title">New waitlist signup</span>
+                  <span class="notification-time">32 minutes ago</span>
+                </a>
+                <a class="dropdown-item" href="settings.html">
+                  <span class="notification-title">Security review completed</span>
+                  <span class="notification-time">1 hour ago</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="dropdown">
+              <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar.jpg" alt="Admin Hasan">
+                <span class="profile-name d-none d-sm-inline">Admin Hasan</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                <li><a class="dropdown-item" href="settings.html">Account settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" data-action="signout">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1">Overview</p>
+                <h1 class="h3 mb-1">Dashboard</h1>
+                <p class="text-muted mb-0">Welcome back! Here is what is happening with your workspace today.</p>
+              </div>
+            </div>
+            <div class="heading-actions"><a class="btn btn-primary btn-sm" href="add-user.html"><i class="bi bi-person-plus" aria-hidden="true"></i> Add User</a></div>
+          </div>
+
+          <section class="row g-3 mt-1 anim-stagger" aria-label="Key metrics" id="metricsSection" data-reveal-stagger>
+            <div class="col-12 col-sm-6 col-xl-3 animate-stagger">
+              <article class="metric-card metric-primary">
+                <div class="metric-top">
+                  <span class="metric-label">Total Revenue</span>
+                  <span class="metric-icon"><i class="bi bi-currency-dollar" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="metricRevenue">$48,290</div>
+                <div class="metric-meta">
+                  <span class="text-success">+14.5%</span>
+                  <span>this month</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3 animate-stagger">
+              <article class="metric-card metric-success">
+                <div class="metric-top">
+                  <span class="metric-label">Active Users</span>
+                  <span class="metric-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="metricUsers">7,980</div>
+                <div class="metric-meta">
+                  <span class="text-success">+5.1%</span>
+                  <span>this month</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3 animate-stagger">
+              <article class="metric-card metric-warning">
+                <div class="metric-top">
+                  <span class="metric-label">New Signups</span>
+                  <span class="metric-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="metricSignups">184</div>
+                <div class="metric-meta">
+                  <span class="text-warning">+12</span>
+                  <span>today</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3 animate-stagger">
+              <article class="metric-card metric-info">
+                <div class="metric-top">
+                  <span class="metric-label">Active Agents</span>
+                  <span class="metric-icon"><i class="bi bi-robot" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="metricAgents">24</div>
+                <div class="metric-meta">
+                  <span class="text-info">3</span>
+                  <span>running now</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="row g-3 mt-1">
+            <div class="col-12 col-xl-8" data-reveal>
+              <div class="panel h-100">
+                <div class="panel-header"><div><h2 class="h5 mb-1 section-title"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Revenue Trend</span></h2><p class="text-muted mb-0">Monthly revenue performance over the last 6 months.</p></div></div>
+                <div class="chart-bars" aria-label="Revenue chart"><div class="chart-column bar-42"><span></span><small>Jan</small></div><div class="chart-column bar-58"><span></span><small>Feb</small></div><div class="chart-column bar-51"><span></span><small>Mar</small></div><div class="chart-column bar-72"><span></span><small>Apr</small></div><div class="chart-column bar-66"><span></span><small>May</small></div><div class="chart-column bar-83"><span></span><small>Jun</small></div></div>
+              </div>
+            </div>
+            <div class="col-12 col-xl-4" data-reveal>
+              <div class="panel h-100">
+                <div class="panel-header"><div><h2 class="h5 mb-1 section-title"><i class="bi bi-pie-chart" aria-hidden="true"></i><span>Quick Actions</span></h2><p class="text-muted mb-0">Common admin tasks.</p></div></div>
+                <div class="p-3">
+                  <div class="d-grid gap-2">
+                    <a class="btn btn-outline-primary text-start" href="add-user.html"><i class="bi bi-person-plus me-2" aria-hidden="true"></i> Add New User</a>
+                    <a class="btn btn-outline-primary text-start" href="create-agent.html"><i class="bi bi-robot me-2" aria-hidden="true"></i> Create Agent</a>
+                    <a class="btn btn-outline-primary text-start" href="users.html"><i class="bi bi-people me-2" aria-hidden="true"></i> Manage Users</a>
+                    <a class="btn btn-outline-primary text-start" href="settings.html"><i class="bi bi-gear me-2" aria-hidden="true"></i> Settings</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel mt-3" data-reveal>
+            <div class="panel-header">
+              <div>
+                <h2 class="h5 mb-1 section-title"><i class="bi bi-activity" aria-hidden="true"></i><span>Recent Activity</span></h2>
+                <p class="text-muted mb-0">Latest actions across your workspace.</p>
+              </div>
+              <a class="btn btn-outline-secondary btn-sm" href="users.html">View All</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th scope="col">Event</th><th scope="col">User</th><th scope="col">Time</th></tr></thead>
+                <tbody>
+                  <tr><td><i class="bi bi-person-plus text-success me-2" aria-hidden="true"></i> New user registered</td><td>Sarah Ahmed</td><td>4 minutes ago</td></tr>
+                  <tr><td><i class="bi bi-robot text-primary me-2" aria-hidden="true"></i> Agent deployed</td><td>Rafi Khan</td><td>18 minutes ago</td></tr>
+                  <tr><td><i class="bi bi-check2-circle text-info me-2" aria-hidden="true"></i> Report generated</td><td>System</td><td>32 minutes ago</td></tr>
+                  <tr><td><i class="bi bi-gear text-warning me-2" aria-hidden="true"></i> Settings updated</td><td>Nadia Islam</td><td>1 hour ago</td></tr>
+                  <tr><td><i class="bi bi-lock text-danger me-2" aria-hidden="true"></i> Security review</td><td>System</td><td>2 hours ago</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="admin-footer">
+        <div class="container-fluid px-3 px-lg-4">
+          <span>Copyright 2026 hiDeva. <br> Developed by <a target="_blank" class="fw-bold text-success" href="https://github.com/HasanMahmudDev">Md. Hasan Mahmud</a> • Distributed by <a target="_blank" class="fw-bold text-success" href="https://themewagon.com">ThemeWagon</a> </span>
+          <span>Professional dashboard template.</span>
+          <span>Admin overview dashboard.</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

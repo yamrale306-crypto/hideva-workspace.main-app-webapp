@@ -1,0 +1,8 @@
+{
+  "name": "hideva-website",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/generate-config.js",
+    "config": "node scripts/generate-config.js"
+  }
+}

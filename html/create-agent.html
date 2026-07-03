@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="hiDeva agent management dashboard. Create, configure, and monitor AI agents.">
+  <title>Agents | hiDeva</title>
+
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a class="brand-mark" href="dashboard.html" aria-label="hiDeva dashboard">
+          <span class="brand-icon"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i></span>
+          <span class="brand-copy">
+            <span class="brand-title">hiDeva</span>
+            <span class="brand-subtitle">Admin Workspace</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard.html">
+          <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <span class="nav-text">Users</span>
+        </a>
+        <a class="nav-link" href="add-user.html">
+          <span class="nav-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+          <span class="nav-text">Add User</span>
+        </a>
+        <a class="nav-link" href="profile.html">
+          <span class="nav-icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+          <span class="nav-text">Profile</span>
+        </a>
+        <a class="nav-link active" href="create-agent.html" aria-current="page">
+          <span class="nav-icon"><i class="bi bi-robot" aria-hidden="true"></i></span>
+          <span class="nav-text">Agents</span>
+        </a>
+        <a class="nav-link" href="waitlist.html">
+          <span class="nav-icon"><i class="bi bi-envelope-paper" aria-hidden="true"></i></span>
+          <span class="nav-text">Waitlist</span>
+        </a>
+        <a class="nav-link" href="settings.html">
+          <span class="nav-icon"><i class="bi bi-gear" aria-hidden="true"></i></span>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <img class="avatar-img avatar-md sidebar-user-avatar" src="../assets/images/avatar/avatar.jpg" alt="Admin Hasan">
+        <strong>Admin Hasan</strong>
+        <small>Active Workspace</small>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span class="sidebar-footer-text">System running smoothly</span>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white">
+        <div class="container-fluid px-3 px-lg-4">
+          <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+            <input class="form-control search-input" type="search" placeholder="Search agents, teams, capabilities" aria-label="Search">
+          </form>
+
+          <div class="navbar-actions ms-auto">
+            <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
+              <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+            </button>
+            <div class="dropdown">
+              <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+                <span class="notification-dot"></span>
+                <i class="bi bi-bell" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end notification-menu">
+                <div class="dropdown-header fw-bold text-body">Notifications</div>
+                <a class="dropdown-item" href="dashboard.html">
+                  <span class="notification-title">Agent created successfully</span>
+                  <span class="notification-time">2 minutes ago</span>
+                </a>
+                <a class="dropdown-item" href="dashboard.html">
+                  <span class="notification-title">Agent performance updated</span>
+                  <span class="notification-time">15 minutes ago</span>
+                </a>
+                <a class="dropdown-item" href="settings.html">
+                  <span class="notification-title">New agent template available</span>
+                  <span class="notification-time">1 hour ago</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="dropdown">
+              <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar.jpg" alt="Admin Hasan">
+                <span class="profile-name d-none d-sm-inline">Admin Hasan</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                <li><a class="dropdown-item" href="settings.html">Account settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" data-action="signout">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-robot" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1">Management</p>
+                <h1 class="h3 mb-1">Agents</h1>
+                <p class="text-muted mb-0">Create, configure, and monitor AI agents.</p>
+              </div>
+            </div>
+            <div class="heading-actions">
+              <button class="btn btn-outline-secondary btn-sm" type="button" id="exportAgentsBtn"><i class="bi bi-download" aria-hidden="true"></i> Export</button>
+              <button class="btn btn-primary btn-sm" type="button" id="toggleCreateForm"><i class="bi bi-plus-lg" aria-hidden="true"></i> New Agent</button>
+            </div>
+          </div>
+
+          <div id="createFormPanel" class="d-none">
+            <div class="panel mb-3">
+              <div class="panel-header d-flex align-items-center justify-content-between">
+                <div><h2 class="h5 mb-1 section-title"><i class="bi bi-robot" aria-hidden="true"></i><span>Create New Agent</span></h2><p class="text-muted mb-0">Define the agent's core properties and capabilities.</p></div>
+                <button type="button" class="btn-close" id="closeCreateForm" aria-label="Close form"></button>
+              </div>
+              <form class="needs-validation" id="agentForm" novalidate>
+                <div id="agentFormAlert" class="alert d-none" role="alert"></div>
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label" for="agentName">Agent Name *</label><input class="form-control" id="agentName" type="text" placeholder="e.g., Customer Support Bot" required><div class="invalid-feedback">Agent name is required.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="agentType">Agent Type *</label><select class="form-select" id="agentType" required><option value="">Choose type</option><option>Chatbot</option><option>Task Automation</option><option>Data Analysis</option><option>Content Generation</option><option>Custom</option></select><div class="invalid-feedback">Choose an agent type.</div></div>
+                  <div class="col-12"><label class="form-label" for="description">Description *</label><textarea class="form-control" id="description" rows="3" placeholder="Describe what this agent does and its primary responsibilities" required></textarea><div class="invalid-feedback">Description is required.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="team">Assigned Team *</label><select class="form-select" id="team" required><option value="">Choose team</option><option>Operations</option><option>Sales</option><option>Content</option><option>Finance</option><option>Support</option></select><div class="invalid-feedback">Choose a team.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="owner">Owner *</label><input class="form-control" id="owner" type="text" placeholder="e.g., Admin Hasan" required><div class="invalid-feedback">Owner is required.</div></div>
+                  <div class="col-12"><label class="form-label">Capabilities</label><div class="d-flex flex-wrap gap-3"><div class="form-check"><input class="form-check-input" type="checkbox" id="cap1" value="Natural Language Processing"><label class="form-check-label" for="cap1">Natural Language Processing</label></div><div class="form-check"><input class="form-check-input" type="checkbox" id="cap2" value="Task Automation"><label class="form-check-label" for="cap2">Task Automation</label></div><div class="form-check"><input class="form-check-input" type="checkbox" id="cap3" value="Analytics & Reporting"><label class="form-check-label" for="cap3">Analytics & Reporting</label></div><div class="form-check"><input class="form-check-input" type="checkbox" id="cap4" value="API Integration"><label class="form-check-label" for="cap4">API Integration</label></div><div class="form-check"><input class="form-check-input" type="checkbox" id="cap5" value="Scheduling"><label class="form-check-label" for="cap5">Scheduling</label></div><div class="form-check"><input class="form-check-input" type="checkbox" id="cap6" value="Alert Management"><label class="form-check-label" for="cap6">Alert Management</label></div></div></div>
+                  <div class="col-md-6"><label class="form-label" for="status">Status *</label><select class="form-select" id="status" required><option value="" selected>Draft</option><option>Active</option><option>Inactive</option></select><div class="invalid-feedback">Choose a status.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="priority">Priority Level *</label><select class="form-select" id="priority" required><option value="">Choose priority</option><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select><div class="invalid-feedback">Choose a priority level.</div></div>
+                  <div class="col-12"><label class="form-label" for="notes">Additional Notes</label><textarea class="form-control" id="notes" rows="3" placeholder="Any additional configuration details or special requirements"></textarea></div>
+                </div>
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+                  <button class="btn btn-outline-secondary" type="button" id="cancelCreateForm">Cancel</button>
+                  <button class="btn btn-primary" type="submit" id="agentSubmitBtn">
+                    <span class="btn-content"><i class="bi bi-check-circle" aria-hidden="true"></i> Create Agent</span>
+                    <span class="btn-loading d-none"><span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Creating...</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <section class="row g-3 mt-1" aria-label="Agent summary">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <article class="metric-card metric-primary">
+                <div class="metric-top">
+                  <span class="metric-label">Total Agents</span>
+                  <span class="metric-icon"><i class="bi bi-robot" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="totalAgents">&mdash;</div>
+                <div class="metric-meta">
+                  <span class="text-success">All</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <article class="metric-card metric-success">
+                <div class="metric-top">
+                  <span class="metric-label">Active</span>
+                  <span class="metric-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="activeAgents">&mdash;</div>
+                <div class="metric-meta">
+                  <span class="text-success">Running</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <article class="metric-card metric-warning">
+                <div class="metric-top">
+                  <span class="metric-label">Draft</span>
+                  <span class="metric-icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="draftAgents">&mdash;</div>
+                <div class="metric-meta">
+                  <span class="text-warning">Pending</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <article class="metric-card metric-danger">
+                <div class="metric-top">
+                  <span class="metric-label">Inactive</span>
+                  <span class="metric-icon"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="inactiveAgents">&mdash;</div>
+                <div class="metric-meta">
+                  <span class="text-danger">Stopped</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel mt-3">
+            <div class="panel-header">
+              <div>
+                <h2 class="h5 mb-1 section-title"><i class="bi bi-table" aria-hidden="true"></i><span>Agent List</span></h2>
+                <p class="text-muted mb-0">Search, review, and manage AI agents.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <input class="form-control form-control-sm table-search" type="search" placeholder="Search agents" data-table-search="agentsTable" aria-label="Search agents">
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0" id="agentsTable" data-searchable-table>
+                <thead><tr><th scope="col">Agent</th><th scope="col">Type</th><th scope="col">Team</th><th scope="col">Status</th><th scope="col">Priority</th><th scope="col">Created</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-center text-muted py-4" colspan="6">Loading agents...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mt-3">
+              <p class="text-muted small mb-0" id="agentCount">Loading entries...</p>
+              <nav aria-label="Agent pagination"><ul class="pagination pagination-sm mb-0"><li class="page-item disabled"><a class="page-link" href="#">Previous</a></li><li class="page-item active"><a class="page-link" href="#">1</a></li><li class="page-item disabled"><a class="page-link" href="#">Next</a></li></ul></nav>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="admin-footer">
+        <div class="container-fluid px-3 px-lg-4">
+          <span>Copyright 2026 hiDeva. <br> Developed by <a target="_blank" class="fw-bold text-success" href="https://github.com/HasanMahmudDev">Md. Hasan Mahmud</a> &bull; Distributed by <a target="_blank" class="fw-bold text-success" href="https://themewagon.com">ThemeWagon</a> </span>
+          <span>Professional dashboard template.</span>
+          <span>Agent management.</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var db = window.hiDeva && window.hiDeva.db;
+    if (!db) return;
+
+    var tableSection = document.querySelector("#agentsTable") && document.querySelector("#agentsTable").closest(".panel");
+    if (tableSection) tableSection.classList.add("section-loading");
+
+    var _agentsData = [];
+    var createPanel = document.getElementById("createFormPanel");
+    var toggleBtn = document.getElementById("toggleCreateForm");
+    var closeBtn = document.getElementById("closeCreateForm");
+    var cancelBtn = document.getElementById("cancelCreateForm");
+    var form = document.getElementById("agentForm");
+    var alertBox = document.getElementById("agentFormAlert");
+    var submitBtn = document.getElementById("agentSubmitBtn");
+
+    function showForm() { createPanel.classList.remove("d-none"); toggleBtn.classList.add("d-none"); createPanel.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    function hideForm() { createPanel.classList.add("d-none"); toggleBtn.classList.remove("d-none"); form.reset(); form.classList.remove("was-validated"); hideAlert(); }
+
+    toggleBtn.addEventListener("click", showForm);
+    closeBtn.addEventListener("click", hideForm);
+    cancelBtn.addEventListener("click", hideForm);
+
+    function showAlert(type, message) {
+      if (!alertBox) return;
+      alertBox.className = "alert alert-" + type + " alert-dismissible fade show";
+      alertBox.innerHTML = message + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+      alertBox.classList.remove("d-none");
+    }
+    function hideAlert() {
+      if (!alertBox) return;
+      alertBox.classList.add("d-none");
+      alertBox.className = "alert d-none";
+      alertBox.innerHTML = "";
+    }
+    function setLoading(isLoading) {
+      var content = submitBtn.querySelector(".btn-content");
+      var loading = submitBtn.querySelector(".btn-loading");
+      if (content) content.classList.toggle("d-none", isLoading);
+      if (loading) loading.classList.toggle("d-none", !isLoading);
+      submitBtn.disabled = isLoading;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      hideAlert();
+      if (!form.checkValidity()) { form.classList.add("was-validated"); return; }
+      var caps = [];
+      document.querySelectorAll("#agentForm .form-check-input:checked").forEach(function (cb) { caps.push(cb.value); });
+      var data = {
+        name: document.getElementById("agentName").value.trim(),
+        type: document.getElementById("agentType").value,
+        description: document.getElementById("description").value.trim(),
+        team: document.getElementById("team").value,
+        owner: document.getElementById("owner").value.trim(),
+        capabilities: caps,
+        status: document.getElementById("status").value,
+        priority: document.getElementById("priority").value,
+        notes: document.getElementById("notes").value.trim(),
+      };
+      setLoading(true);
+      db.agents.create(data).then(function (result) {
+        setLoading(false);
+        if (result.error) {
+          showAlert("danger", "<strong>Could not create agent.</strong> " + (result.error.message || "Please try again."));
+          return;
+        }
+        form.reset();
+        form.classList.remove("was-validated");
+        showAlert("success", "<strong>Agent created!</strong> It will appear in the list below.");
+        loadAgents();
+        setTimeout(hideForm, 1500);
+      }).catch(function (err) {
+        setLoading(false);
+        showAlert("danger", "<strong>Unexpected error.</strong> Please try again later.");
+      });
+    });
+
+    function toCSV(rows, headers) {
+      var lines = [headers.join(",")];
+      rows.forEach(function (r) {
+        lines.push(headers.map(function (h) {
+          var val = r[h] == null ? "" : String(r[h]);
+          if (val.indexOf(",") !== -1 || val.indexOf('"') !== -1 || val.indexOf("\n") !== -1) {
+            val = '"' + val.replace(/"/g, '""') + '"';
+          }
+          return val;
+        }).join(","));
+      });
+      return lines.join("\n");
+    }
+    function downloadCSV(filename, csv) {
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportAgentsBtn").addEventListener("click", function () {
+      if (!_agentsData || _agentsData.length === 0) { alert("No agent data to export yet."); return; }
+      var headers = ["id", "name", "type", "description", "team", "owner", "capabilities", "status", "priority", "notes", "created_at"];
+      var csv = toCSV(_agentsData, headers);
+      downloadCSV("hideva_agents_" + new Date().toISOString().slice(0, 10) + ".csv", csv);
+    });
+
+    function loadAgents() {
+      db.agents.list().then(function (result) {
+        if (tableSection) tableSection.classList.remove("section-loading");
+        if (result.error) { console.error(result.error); return; }
+        var agents = result.data;
+        _agentsData = agents || [];
+        var tbody = document.querySelector("#agentsTable tbody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+        if (!agents || agents.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">No agents yet. Click <strong>New Agent</strong> to create one.</td></tr>';
+          document.getElementById("totalAgents").textContent = "0";
+          document.getElementById("activeAgents").textContent = "0";
+          document.getElementById("draftAgents").textContent = "0";
+          document.getElementById("inactiveAgents").textContent = "0";
+          document.getElementById("agentCount").textContent = "0 agents";
+          return;
+        }
+        agents.forEach(function (a) {
+          var badge = a.status === "Active" ? "text-bg-success" : a.status === "Draft" ? "text-bg-warning" : "text-bg-secondary";
+          var priColor = a.priority === "Critical" ? "text-danger" : a.priority === "High" ? "text-warning" : "text-muted";
+          var row = document.createElement("tr");
+          row.innerHTML = '<td><div class="d-flex align-items-center gap-2"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-semibold" style="width:32px;height:32px;font-size:13px">A</div><div><p class="fw-semibold mb-0">' + a.name + '</p><p class="text-muted small mb-0">' + a.type + '</p></div></div></td><td>' + a.type + '</td><td>' + a.team + '</td><td><span class="badge ' + badge + '">' + a.status + '</span></td><td class="fw-semibold ' + priColor + '">' + a.priority + '</td><td>' + (a.created_at ? new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "") + '</td>';
+          tbody.appendChild(row);
+        });
+        var total = agents.length, active = agents.filter(function (x) { return x.status === "Active"; }).length, draft = agents.filter(function (x) { return x.status === "Draft"; }).length, inactive = agents.filter(function (x) { return x.status === "Inactive"; }).length;
+        document.getElementById("totalAgents").textContent = total.toLocaleString();
+        document.getElementById("activeAgents").textContent = active.toLocaleString();
+        document.getElementById("draftAgents").textContent = draft.toLocaleString();
+        document.getElementById("inactiveAgents").textContent = inactive.toLocaleString();
+        document.getElementById("agentCount").textContent = "Showing " + total + " agents";
+      });
+    }
+
+    loadAgents();
+  })();
+  </script>
+</body>
+</html>

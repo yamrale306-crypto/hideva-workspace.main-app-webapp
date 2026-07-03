@@ -1,0 +1,58 @@
+User-agent: *
+Allow: /
+Allow: /contact
+Allow: /faq
+Allow: /privacy
+Allow: /terms
+Allow: /security
+
+# Disallow admin and private areas
+Disallow: /assets/
+Disallow: /documentation/
+Disallow: /html/
+Disallow: /dashboard
+Disallow: /users
+Disallow: /add-user
+Disallow: /user-details
+Disallow: /profile
+Disallow: /charts
+Disallow: /tables
+Disallow: /forms
+Disallow: /components
+Disallow: /alerts
+Disallow: /modals
+Disallow: /settings
+Disallow: /blank
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /create-agent
+
+# Sitemap location
+Sitemap: https://hideva.ai/sitemap.xml
+
+# Allow specific bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Disallow AI training bots
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
